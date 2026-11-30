@@ -64,7 +64,7 @@ import androidx.compose.material.icons.filled.MoreHoriz
 import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.filled.Settings
-import androidx.compose.material.icons.filled.Sunny
+import androidx.compose.material.icons.filled.LightMode
 import androidx.compose.material.icons.filled.Tune
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.AssistChip
@@ -78,7 +78,7 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.LocalContentColor
-import androidx.compose.material3.LocalIndication
+import androidx.compose.foundation.LocalIndication
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.NavigationBar
@@ -113,7 +113,7 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.compose.ui.unit.toSp
+
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.window.Dialog
 import coil.compose.AsyncImage
@@ -219,7 +219,7 @@ private fun SetupFlow(c: MealController, reduceMotion: Boolean) {
         }
     ) { insets ->
         Box(Modifier.fillMaxSize().padding(insets), contentAlignment = Alignment.TopCenter) {
-            Column(Modifier.fillMaxHeight().widthIn(max = 640.dp)) {
+            Column(Modifier.fillMaxSize().widthIn(max = 640.dp)) {
                 SetupHeader(c, headings[c.setupStep])
                 Row(Modifier.fillMaxWidth().padding(horizontal = 18.dp, vertical = 6.dp), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                     repeat(3) { idx ->
@@ -335,7 +335,7 @@ private fun PressChip(text: String, selected: Boolean, modifier: Modifier = Modi
 @Composable
 private fun ThemeButton(c: MealController) {
     PressSurface(onClick = c::themeToggle, modifier = Modifier.size(48.dp), shape = CircleShape, color = MaterialTheme.colorScheme.surfaceVariant, minHeight = 48.dp) {
-        Icon(if (c.darkTheme) Icons.Filled.Sunny else Icons.Filled.DarkMode, contentDescription = if (c.darkTheme) "Chuyển sang sáng" else "Chuyển sang tối", tint = MaterialTheme.colorScheme.primary)
+        Icon(if (c.darkTheme) Icons.Filled.LightMode else Icons.Filled.DarkMode, contentDescription = if (c.darkTheme) "Chuyển sang sáng" else "Chuyển sang tối", tint = MaterialTheme.colorScheme.primary)
     }
 }
 
@@ -578,7 +578,7 @@ private fun MainShell(c: MealController, reduceMotion: Boolean) {
         }
     ) { padding ->
         Box(Modifier.fillMaxSize().padding(padding), contentAlignment = Alignment.TopCenter) {
-            Column(Modifier.fillMaxHeight().widthIn(max = 720.dp)) {
+            Column(Modifier.fillMaxSize().widthIn(max = 720.dp)) {
                 Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp), verticalAlignment = Alignment.CenterVertically) {
                     Surface(color = MaterialTheme.colorScheme.primary, shape = RoundedCornerShape(12.dp), modifier = Modifier.size(38.dp)) {
                         Image(painterResource(R.drawable.brand_logo), null, modifier = Modifier.fillMaxSize().clip(RoundedCornerShape(12.dp)))
