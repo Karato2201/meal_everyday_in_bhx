@@ -267,7 +267,7 @@ private fun BudgetStep(c: MealController) {
             SectionCard {
                 Text("Ngân sách mỗi tuần", style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold)
                 Spacer(Modifier.height(10.dp))
-                OutlinedTextField(value = NumberFormatInput(c.budget), onValueChange = { raw -> c.setBudget(raw.filter(Char::isDigit).toIntOrNull() ?: 0) }, label = { Text("Số tiền (₫)") }, keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number), modifier = Modifier.fillMaxWidth(), singleLine = true)
+                OutlinedTextField(value = NumberFormatInput(c.budget), onValueChange = { raw -> c.updateBudget(raw.filter(Char::isDigit).toIntOrNull() ?: 0) }, label = { Text("Số tiền (₫)") }, keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number), modifier = Modifier.fillMaxWidth(), singleLine = true)
                 Text("Khoảng ${c.money(c.budget / 7)} mỗi ngày", color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(top = 8.dp))
             }
         }
@@ -614,7 +614,7 @@ private fun MainShell(c: MealController, reduceMotion: Boolean) {
             title = { Text("Cài đặt") },
             text = { Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 Text("Ngân sách tuần: ${c.money(c.budget)}")
-                OutlinedTextField(value = NumberFormatInput(c.budget), onValueChange = { c.setBudget(it.filter(Char::isDigit).toIntOrNull() ?: 0) }, label = { Text("Ngân sách mới (₫)") }, keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number), singleLine = true)
+                OutlinedTextField(value = NumberFormatInput(c.budget), onValueChange = { c.updateBudget(it.filter(Char::isDigit).toIntOrNull() ?: 0) }, label = { Text("Ngân sách mới (₫)") }, keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number), singleLine = true)
                 Text("Mục tiêu: ${c.targetKcal} kcal mỗi ngày")
                 OutlinedTextField(value = c.targetKcal.toString(), onValueChange = { c.setKcal(it.filter(Char::isDigit).toIntOrNull() ?: 2000) }, label = { Text("kcal mỗi ngày") }, keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number), singleLine = true)
             } },
