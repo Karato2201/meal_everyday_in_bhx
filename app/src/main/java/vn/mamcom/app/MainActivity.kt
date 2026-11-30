@@ -8,7 +8,7 @@ import androidx.activity.compose.setContent
 import androidx.core.view.WindowCompat
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.animateFloatAsState
-import androidx.compose.animation.core.animateColorAsState
+import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
@@ -120,8 +120,8 @@ import coil.compose.AsyncImage
 import com.intuit.sdp.R as SdpR
 import com.intuit.ssp.R as SspR
 import kotlinx.coroutines.delay
-import soup.compose.material.motion.animation.MaterialFadeThrough
-import soup.compose.material.motion.animation.MaterialSharedAxisX
+import androidx.compose.animation.AnimatedContent
+
 import java.time.format.DateTimeFormatter
 import java.util.Locale
 
@@ -227,7 +227,7 @@ private fun SetupFlow(c: MealController, reduceMotion: Boolean) {
                     }
                 }
                 if (!reduceMotion) {
-                    MaterialSharedAxisX(targetState = c.setupStep, forward = true, slideDistance = 22.dp) { step ->
+                    AnimatedContent(targetState = c.setupStep) { step ->
                         when (step) { 0 -> BudgetStep(c); 1 -> FoodPicker(c); else -> ScheduleStep(c) }
                     }
                 } else {
@@ -593,7 +593,7 @@ private fun MainShell(c: MealController, reduceMotion: Boolean) {
                     Spacer(Modifier.width(4.dp)); ThemeButton(c)
                 }
                 if (!reduceMotion) {
-                    MaterialFadeThrough(targetState = c.tab) { tab ->
+                    AnimatedContent(targetState = c.tab) { tab ->
                         when (tab) {
                             "planner" -> PlannerScreen(c)
                             "grocery" -> GroceryScreen(c)
