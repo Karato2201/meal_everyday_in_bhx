@@ -39,6 +39,8 @@ jobs:
         with:
           distribution: temurin
           java-version: "17"
+      - name: Accept Android SDK licenses
+        run: yes | sdkmanager --licenses
       - name: Set up Android SDK
         uses: android-actions/setup-android@v3
       - name: Install Android SDK packages
@@ -69,4 +71,3 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           files: release/app-debug.apk
-
