@@ -69,7 +69,7 @@ class MealController(context: Context) {
 
     fun money(value: Int): String = NumberFormat.getNumberInstance(Locale("vi", "VN")).format(value) + " ₫"
     fun themeToggle() { darkTheme = !darkTheme; prefs.edit().putBoolean("dark", darkTheme).apply() }
-    fun setBudget(value: Int) { budget = value.coerceAtLeast(0); persistSetup() }
+    fun updateBudget(value: Int) { budget = value.coerceAtLeast(0); persistSetup() }
     fun setMealCount(value: Int) { mealsPerDay = value.coerceIn(2, 3); persistSetup() }
     fun setKcal(value: Int) { targetKcal = value.coerceIn(1200, 4200); persistSetup() }
     fun toggleFood(id: String) { if (!selected.remove(id)) selected.add(id); persistSetup() }
